@@ -1,25 +1,29 @@
 {
-  "name": "Snapchat Mac By Ali Abdulla",
-  "version": "1.0.0",
-  "description": "",
+  "name": "snapchat-desktop-mac",
+  "productName": "Snapchat Desktop",
+  "version": "1.1.0",
+  "description": "An unofficial desktop wrapper for Snapchat for Web.",
   "main": "main.js",
+  "type": "commonjs",
   "scripts": {
     "start": "electron .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test",
+    "package:mac:arm64": "electron-packager . 'Snapchat Desktop' --platform=darwin --arch=arm64 --out=dist --overwrite --app-bundle-id=com.alivavi0054.snapchatdesktop --extend-info=mac-info.plist --ignore='^/(dist|test|\\.github)(/|$)'",
+    "package:mac:x64": "electron-packager . 'Snapchat Desktop' --platform=darwin --arch=x64 --out=dist --overwrite --app-bundle-id=com.alivavi0054.snapchatdesktop --extend-info=mac-info.plist --ignore='^/(dist|test|\\.github)(/|$)'"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Aliisdum/Snapchat-Desktop-Mac.git"
+    "url": "https://github.com/Alivavi0054/Snapchat-Desktop-Mac.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/Aliisdum/Snapchat-Desktop-Mac/issues"
+    "url": "https://github.com/Alivavi0054/Snapchat-Desktop-Mac/issues"
   },
-  "homepage": "https://github.com/Aliisdum/Snapchat-Desktop-Mac#readme",
+  "homepage": "https://github.com/Alivavi0054/Snapchat-Desktop-Mac#readme",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "devDependencies": {
-    "electron": "^39.0.0"
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.5.0"
   }
 }

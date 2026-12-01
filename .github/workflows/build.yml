@@ -1,0 +1,33 @@
+name: Build macOS packages
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run package:mac:${{ matrix.arch }}
+      - name: Archive app
+        run: ditto -c -k --sequesterRsrc --keepParent "dist/Snapchat Desktop-darwin-${{ matrix.arch }}/Snapchat Desktop.app" "Snapchat-Desktop-macOS-${{ matrix.arch }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Snapchat-Desktop-macOS-${{ matrix.arch }}
+          path: Snapchat-Desktop-macOS-${{ matrix.arch }}.zip
+          if-no-files-found: error
