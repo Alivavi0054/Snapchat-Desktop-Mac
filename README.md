@@ -1,5 +1,7 @@
 # Snapchat Desktop for Mac
 
+![Snapchat-Desktop-Mac](docs/banner.png)
+
 An unofficial Mac desktop wrapper for [Snapchat for Web](https://web.snapchat.com/). It gives the web app its own window, menu, and an easy way to retry when the connection fails. It is not affiliated with or endorsed by Snap Inc.
 
 > **Status:** This repository previously had no application entry point. The wrapper has been rebuilt, but sign-in, calls, and macOS installation still need testing on a Mac with access to Snapchat for Web. Snapchat controls the web app and may change or restrict access at any time.
@@ -47,3 +49,9 @@ The **Build macOS packages** GitHub Actions workflow can also build downloadable
 - **App blocked by macOS:** The local build is unsigned and unnotarized; use a signed, notarized release if available.
 
 Report reproducible problems in [Issues](https://github.com/Alivavi0054/Snapchat-Desktop-Mac/issues). Do not include passwords, session data, or private messages.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
