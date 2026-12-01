@@ -23,7 +23,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run package:mac:${{ matrix.arch }}
+      - name: Package app
+        run: |
+          for attempt in 1 2 3; do
+            if npm run package:mac:${{ matrix.arch }}; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Packaging failed; retrying in 5 seconds (attempt $((attempt + 1))/3)."
+            sleep 5
+          done
       - name: Archive app
         run: ditto -c -k --sequesterRsrc --keepParent "dist/Snapchat Desktop-darwin-${{ matrix.arch }}/Snapchat Desktop.app" "Snapchat-Desktop-macOS-${{ matrix.arch }}.zip"
       - uses: actions/upload-artifact@v4
